@@ -1,0 +1,8 @@
+{{/* 正确的继承语法：先定义子模板，再调用根模板 */}}
+{{ define "content" }}
+<h1>这是Home页面</h1>
+<p>hello {{ . }}</p>
+{{ end }}
+
+{{/* 调用根模板（会自动渲染上面定义的content块） */}}
+{{ template "home2.html" . }}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>模板继承</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* 统一盒模型，避免宽度计算问题 */
+        }
+        /* 让body和html占满整个视口高度 */
+        html, body {
+            height: 100%;
+        }
+        .nav{
+            height: 50px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            background-color: burlywood;
+            z-index: 999; /* 确保导航栏在最上层 */
+        }
+        .main{
+            margin-top: 50px;
+            height: calc(100% - 50px); /* 主内容区高度 = 视口高度 - 导航栏高度 */
+            display: flex; /* 使用flex布局实现侧边栏+内容区的横向排列 */
+        }
+        .menu{
+            width: 20%;
+            height: 100%;
+            background-color: cornflowerblue;
+            padding: 20px; /* 增加内边距，优化视觉效果 */
+        }
+        .content{
+            width: 80%; /* 内容区占剩余80%宽度 */
+            padding: 20px; /* 增加内边距 */
+            overflow-y: auto; /* 内容超出时可滚动 */
+        }
+        .center{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<div class="nav">顶部导航</div>
+
+<!-- 主内容区 -->
+<div class="main">
+    <!-- 侧边菜单 -->
+    <div class="menu">
+        <ul>
+            <li>菜单1</li>
+            <li>菜单2</li>
+            <li>菜单3</li>
+        </ul>
+    </div>
+
+    <!-- 核心内容区 -->
+    <div class="content center">
+        <h1>这是index页面</h1>
+        <p>{{ . }}</p> <!-- Go模板变量，会被后端传入的值替换 -->
+    </div>
+</div>
+</body>
+</html>
